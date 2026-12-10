@@ -47,7 +47,7 @@ export function buildStructuredData() {
         inLanguage: "en",
         isPartOf: { "@id": site },
         about: { "@id": org },
-        primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/opengraph-image` },
+        primaryImageOfPage: { "@type": "ImageObject", url: `${siteUrl}/opengraph-image.png` },
       },
     ],
   };

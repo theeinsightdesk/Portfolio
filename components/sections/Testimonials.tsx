@@ -13,7 +13,7 @@ export function Testimonials() {
         <SectionHeading index="03" label="Testimonials" id="testimonials-title" title="Kind words from the people we've learned with."
           highlight="Kind words" />
 
-        <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
+        <ul className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-3">
           {list.map((t, i) => (
             <li key={t.id}>
               <Reveal delay={(i % 3) * 0.08} className="h-full">

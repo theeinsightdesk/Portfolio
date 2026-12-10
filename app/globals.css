@@ -165,7 +165,7 @@ body {
   .t-body { font-size: 0.94rem; line-height: 1.7; text-wrap: pretty; }
   .t-meta {
     font-family: var(--font-mono);
-    font-size: 0.68rem;
+    font-size: 0.75rem;
     line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -271,6 +271,18 @@ body {
 .hl-word > :nth-child(13) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 1.17s); }
 .hl-word > :nth-child(14) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 1.26s); }
 
+/* Hero layout: text beside the video from 1024px up, and on landscape phones/tablets (stacked otherwise) */
+.hero-split { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 1024px), (min-width: 640px) and (orientation: landscape) {
+  .hero-split { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .hero-copy { padding-block: 1.25rem; }
+}
+/* landscape phones: the headline column is only ~half the width, so scale the headline to fit it on one line */
+@media (min-width: 640px) and (max-width: 1023px) and (orientation: landscape) {
+  .t-hero { font-size: clamp(1.5rem, 5vw, 2.75rem); }
+}
 .dots {
   background-image: radial-gradient(var(--c-dots) 1.5px, transparent 1.6px);
   background-size: 22px 22px;

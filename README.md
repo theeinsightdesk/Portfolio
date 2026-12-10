@@ -50,7 +50,7 @@ Security headers (nosniff, frame-ancestors, HSTS, referrer, permissions) are set
 ## Structure
 
 ```
-app/            layout (fonts, metadata), page, loading / error / not-found, robots, sitemap, llms.txt, manifest, icons, share image
+app/            layout (fonts, metadata), page, loading / error / not-found, robots, sitemap, llms.txt, icons, share image (static PNG)
 components/
   layout/       Navbar, MobileMenu, SectionDots, Footer, Container, Year
   sections/     Hero, About, Sessions, Testimonials, Contact

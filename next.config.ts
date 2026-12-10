@@ -23,7 +23,6 @@ const csp = [
   "img-src 'self' data: blob:",
   "font-src 'self'",
   `connect-src 'self'${formOrigin ? ` ${formOrigin}` : ""}`,
-  "manifest-src 'self'",
   "media-src 'self'",
   "frame-src 'none'",
   "object-src 'none'",

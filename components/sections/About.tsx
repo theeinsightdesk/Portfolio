@@ -16,7 +16,7 @@ export function About() {
         <SectionHeading index="01" label="About" id="about-title" title="About The Insight Desk." highlight="Insight Desk." />
 
         {/* the quote card stretches to the height of the text beside it, so no blank column is left underneath */}
-        <div className="mt-10 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:items-stretch lg:gap-16">
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:mt-12 lg:grid-cols-12 lg:items-stretch lg:gap-16">
           <Reveal className="lg:col-span-5">
             <figure className="brut brut-lift group relative flex h-full min-h-64 flex-col justify-between overflow-hidden !rounded-[2rem] bg-accent p-8 !shadow-[8px_8px_0_0_var(--c-shadow)] sm:p-10">
               <Image src="/images/mark-dark.png" alt="" width={480} height={435} sizes="320px" aria-hidden className="pointer-events-none absolute -bottom-10 -right-10 w-56 opacity-20 transition-all duration-700 group-hover:-translate-y-2 group-hover:rotate-[-6deg] group-hover:opacity-40" />

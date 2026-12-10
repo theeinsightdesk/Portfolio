@@ -15,7 +15,7 @@ export function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="theme-cyan dots relative isolate overflow-hidden bg-canvas py-14 text-ink sm:py-16 lg:py-20">
       <Container>
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <SectionHeading
               index="04"
@@ -39,7 +39,7 @@ export function Contact() {
                 {contactEmail && (
                   <a
                     href={`mailto:${contactEmail}`}
-                    className="break-all font-display text-lg font-extrabold tracking-tight underline decoration-white decoration-4 underline-offset-[6px] hover:decoration-brand-navy sm:text-xl"
+                    className="inline-flex min-h-11 items-center break-all font-display text-lg font-extrabold tracking-tight underline decoration-white decoration-4 underline-offset-[6px] hover:decoration-brand-navy sm:text-xl"
                   >
                     {contactEmail}
                   </a>

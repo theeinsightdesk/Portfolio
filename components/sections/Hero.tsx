@@ -27,9 +27,9 @@ function withShimmer(text: string, phrase: string) {
 export function Hero({ hasSessions }: Props) {
   return (
     <section id="home" aria-labelledby="hero-title" className="theme-dark dots relative isolate flex flex-1 flex-col overflow-hidden bg-canvas pt-16 text-ink">
-      <div className="grid flex-1 content-center xl:grid-cols-2 xl:items-center">
+      <div className="hero-split grid flex-1 content-center">
         {/* left: text — aligned with the page container on wide screens */}
-        <div className="flex flex-col justify-center px-5 py-14 sm:px-7 sm:py-20 xl:py-16 xl:pl-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))] xl:pr-8">
+        <div className="hero-copy flex flex-col justify-center px-5 py-14 sm:px-7 sm:py-14 lg:py-16 lg:pl-10 lg:pr-6 xl:pl-[max(2.5rem,calc((100vw-1360px)/2+2.5rem))] xl:pr-8">
           <h1 id="hero-title" className="t-hero" aria-label={`${profile.brand}: Technology. Knowledge. Conversations.`}>
             <TextReveal lines={["Technology.", "Knowledge.", "Conversations."]} accentLast />
           </h1>

@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: siteUrl,
       changeFrequency: "monthly",
       priority: 1,
-      images: [`${siteUrl}/opengraph-image`, `${siteUrl}/images/logo.png`],
+      images: [`${siteUrl}/opengraph-image.png`, `${siteUrl}/images/logo.png`],
     },
   ];
 }
