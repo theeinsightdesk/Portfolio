@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Container } from "../layout/Container";
 
 /** Must match the `.hs-*` media query in app/globals.css (pinned layout). */
-const PIN_QUERY = "(min-width: 1024px) and (min-height: 780px) and (prefers-reduced-motion: no-preference)";
+const PIN_QUERY = "(min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)";
 
 /**
  * Pinned horizontal scroll. On large, tall, motion-OK screens the section stays pinned while vertical scrolling

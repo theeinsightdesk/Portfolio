@@ -392,16 +392,16 @@ body {
 @media (min-width: 640px) { .hs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1280px) { .hs-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .hs-hint { display: none; }
-@media (min-width: 1024px) and (min-height: 780px) and (prefers-reduced-motion: no-preference) {
+@media (min-width: 1024px) and (min-height: 680px) and (prefers-reduced-motion: no-preference) {
   .hs-track { height: 230vh; }
   .hs-sticky {
     position: sticky;
     top: 0;
     height: 100svh;
-    padding-top: 5rem;
+    padding-top: 4.75rem;
     display: flex;
     flex-direction: column;
-    justify-content: center;
+    justify-content: safe center; /* centred when there is room; starts at the top (never clipped) when there is not */
     overflow: clip;
   }
   .hs-viewport { margin-top: 2rem; }
