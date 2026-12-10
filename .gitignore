@@ -1,4 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# ─────────────────────────────────────────────────────────
+# The Insight Desk — .gitignore
+# ─────────────────────────────────────────────────────────
 
 # dependencies
 /node_modules
@@ -10,32 +12,71 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
-/coverage
-
-# next.js
+# next.js build output & caches
 /.next/
 /out/
-
-# production
 /build
+.swc/
+.turbo/
+.cache/
 
-# misc
-.DS_Store
-*.pem
+# testing & coverage
+/coverage
+/test-results/
+/playwright-report/
 
-# debug
+# environment files — never commit secrets. Only the template is tracked.
+.env
+.env.*
+!.env.example
+
+# typescript (generated)
+*.tsbuildinfo
+next-env.d.ts
+
+# logs & debug
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
+pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-
-# vercel
+# deployment
 .vercel
+.netlify
 
-# typescript
-*.tsbuildinfo
-next-env.d.ts
+# certificates & keys
+*.pem
+*.key
+*.crt
+
+# operating system files
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# editors & IDEs (share settings only if you choose to)
+.idea/
+*.swp
+*.swo
+*~
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Claude Code — local, per-user settings and scratch files
+.claude/settings.local.json
+.claude/scratch/
+CLAUDE.local.md
+
+# temporary / scratch files
+*.tmp
+*.temp
+*.bak
+*.orig
+/tmp/

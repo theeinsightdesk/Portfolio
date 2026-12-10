@@ -1,0 +1,23 @@
+/* Styles for the last-resort error screen. It renders outside the root layout, so global CSS isn't loaded. */
+.page {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #012d3b;
+  color: #fff;
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  padding: 24px;
+}
+.title { font-size: 2rem; margin: 0 0 12px; }
+.text { margin: 0 0 24px; opacity: 0.8; }
+.button {
+  background: #3ef7e9;
+  color: #012d3b;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-weight: 700;
+  cursor: pointer;
+}

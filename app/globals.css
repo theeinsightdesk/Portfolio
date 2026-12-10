@@ -1,26 +1,441 @@
 @import "tailwindcss";
 
+/* ───────────────────────────────────────────────────────────
+   DESIGN TOKENS — neo-brutalist system on the logo palette:
+   navy #012D3B · cyan #3EF7E9 · white.  Change colours HERE only.
+   Colours live in --c-* variables so a section can re-theme itself
+   (.theme-dark / .theme-cyan); the default is the light theme.
+   ─────────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --c-canvas: #ffffff; /* page background */
+  --c-surface: #d9fcf9; /* tinted background (very light cyan) */
+  --c-deep: #012d3b;
+  --c-ink: #012d3b; /* text */
+  --c-muted: #3c5c67; /* secondary text, AA on white */
+  --c-accent: #3ef7e9; /* logo cyan — fills */
+  --c-accent-ink: #0a6a85; /* accent as TEXT on light */
+  --c-on-accent: #012d3b; /* text that sits ON a cyan fill */
+  --c-line: #012d3b; /* dividers */
+  --c-border: #012d3b; /* outlines + button shadows */
+  --c-shadow: #012d3b; /* card shadows */
+  --c-dots: rgb(1 45 59 / 0.13);
+  --c-marker: #3ef7e9; /* highlighter */
+  --gt-1: #012d3b; /* gradient-text stops */
+  --gt-2: #0a8aa6;
+  --gt-3: #12c4d8;
+  --sh-1: #012d3b; /* shimmer base / sheen */
+  --sh-2: #19b4d4;
+}
+.theme-dark {
+  --c-canvas: #012d3b;
+  --c-surface: #06475a;
+  --c-deep: #011f29;
+  --c-ink: #ffffff;
+  --c-muted: #a6c6cd;
+  --c-accent-ink: #3ef7e9;
+  --c-line: #2d6a7b;
+  --c-border: #ffffff;
+  --c-shadow: #3ef7e9;
+  --c-dots: rgb(255 255 255 / 0.10);
+  --gt-1: #ffffff;
+  --gt-2: #3ef7e9;
+  --gt-3: #3ef7e9;
+  --sh-1: #ffffff;
+  --sh-2: #3ef7e9;
+  color: var(--c-ink);
+}
+.theme-cyan {
+  --c-ink: #012d3b;
+  --c-border: #012d3b;
+  --c-shadow: #012d3b;
+  --c-canvas: #3ef7e9;
+  --c-surface: #86fbf3;
+  --c-deep: #2fe0d3;
+  --c-muted: #0a4a5a;
+  --c-accent: #012d3b;
+  --c-accent-ink: #012d3b;
+  --c-on-accent: #ffffff;
+  --c-line: #012d3b;
+  --c-dots: rgb(1 45 59 / 0.14);
+  --c-marker: #ffffff;
+  --gt-1: #012d3b;
+  --gt-2: #0a6a85;
+  --gt-3: #012d3b;
+  --sh-1: #012d3b;
+  --sh-2: #ffffff;
+  color: var(--c-ink);
+}
+.theme-light {
+  --c-ink: #012d3b;
+  --c-border: #012d3b;
+  --c-shadow: #012d3b;
+  color: var(--c-ink);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-canvas: var(--c-canvas);
+  --color-surface: var(--c-surface);
+  --color-deep: var(--c-deep);
+  --color-white: #ffffff;
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-ink: var(--c-accent-ink);
+  --color-accent-soft: var(--c-accent-ink);
+  --color-on-accent: var(--c-on-accent);
+  --color-line: var(--c-line);
+  --color-line-on-ink: var(--c-line);
+  --color-brand-navy: #012d3b;
+  --color-brand-cyan: #3ef7e9;
+
+  /* Fonts (wired in app/layout.tsx via next/font) */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: light;
+  background: var(--c-canvas);
+  scroll-padding-top: 4.125rem; /* fixed nav = 4rem + 2px border */
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--c-canvas);
+  color: var(--c-ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: var(--c-accent); color: var(--c-on-accent); }
+
+:focus-visible {
+  outline: 3px solid var(--c-accent-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.theme-dark :focus-visible { outline-color: var(--c-accent); }
+
+/* ───────────────────────────────────────────────────────────
+   TYPE SCALE (Bricolage Grotesque display · DM Sans body · JetBrains Mono labels)
+   ─────────────────────────────────────────────────────────── */
+@layer components {
+  .t-hero {
+    font-family: var(--font-display);
+    font-weight: 800;
+    /* "Conversations." is ~6em wide in Bricolage: 10.5vw leaves comfortable margins on a phone */
+    font-size: clamp(2rem, 10.5vw, 3.75rem);
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+  @media (min-width: 640px) {
+    .t-hero { font-size: clamp(2.75rem, 5.4vw, 4.75rem); }
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    line-height: 1.1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+  .t-h4 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.1rem;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+  }
+  .t-lead { font-size: clamp(1rem, 1.25vw, 1.15rem); line-height: 1.55; text-wrap: pretty; }
+  .t-body { font-size: 0.94rem; line-height: 1.7; text-wrap: pretty; }
+  .t-meta {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.4;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .t-nav { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; }
+  .t-button { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 700; }
+}
+
+/* ───────────────────────────────────────────────────────────
+   NEO-BRUTALIST PRIMITIVES: thick outline + hard offset shadow
+   ─────────────────────────────────────────────────────────── */
+@layer components {
+.brut {
+  border: 2px solid var(--c-border);
+  border-radius: 1.25rem;
+  box-shadow: 4px 4px 0 0 var(--c-shadow);
+}
+.brut-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.brut-lift:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 7px 7px 0 0 var(--c-shadow);
+}
+}
+/* Cyan "highlighter" behind a word */
+.marker {
+  background-image: linear-gradient(var(--c-marker), var(--c-marker));
+  background-repeat: no-repeat;
+  background-size: 100% 0.5em;
+  background-position: 0 88%;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+}
+/* Gradient text: static three-stop gradient, slowly drifting */
+.gradient-text {
+  background-image: linear-gradient(100deg, var(--gt-1) 0%, var(--gt-2) 50%, var(--gt-3) 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-drift 6s ease-in-out infinite alternate;
+}
+/* Shimmering text: a bright sheen sweeps across the letters */
+.shimmer {
+  background-image: linear-gradient(100deg, var(--sh-1) 0%, var(--sh-1) 40%, var(--sh-2) 50%, var(--sh-1) 60%, var(--sh-1) 100%);
+  background-size: 250% 100%;
+  background-position: 150% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: sheen 3.6s linear infinite;
+}
+/* Edge fade that melts the video into the surrounding navy: top/bottom always, plus the left edge on wide screens */
+.video-fade {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+@media (min-width: 1280px) {
+  .video-fade {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(to right, transparent 0, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 16%, #000 84%, transparent 100%), linear-gradient(to right, transparent 0, #000 30%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
+}
+/* Hero headline letters: idle colour wave + hover lift (letters are built in components/animations/TextReveal.tsx) */
+.hl-word { cursor: default; }
+.hl-line-1 { --hl-base: 2.4s; }
+.hl-line-2 { --hl-base: 3.0s; }
+.hl-line-3 { --hl-base: 3.6s; }
+.hl-letter {
+  --wave-from: var(--c-ink);
+  --wave-to: var(--c-accent-ink);
+  display: inline-block;
+  color: var(--wave-from);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s;
+  animation: letter-wave 7s ease-in-out infinite;
+}
+.hl-letter-accent {
+  --wave-from: var(--c-accent);
+  --wave-to: #ffffff;
+  text-shadow: 0 0 0.14em rgb(62 247 233 / 0.45);
+}
+.hl-letter:hover {
+  animation: none;
+  color: var(--wave-to);
+  transform: translateY(-0.07em) rotate(-5deg) scale(1.06);
+}
+.hl-word > :nth-child(1) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.09s); }
+.hl-word > :nth-child(2) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.18s); }
+.hl-word > :nth-child(3) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.27s); }
+.hl-word > :nth-child(4) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.36s); }
+.hl-word > :nth-child(5) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.45s); }
+.hl-word > :nth-child(6) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.54s); }
+.hl-word > :nth-child(7) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.63s); }
+.hl-word > :nth-child(8) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.72s); }
+.hl-word > :nth-child(9) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.81s); }
+.hl-word > :nth-child(10) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.90s); }
+.hl-word > :nth-child(11) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 0.99s); }
+.hl-word > :nth-child(12) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 1.08s); }
+.hl-word > :nth-child(13) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 1.17s); }
+.hl-word > :nth-child(14) .hl-letter { animation-delay: calc(var(--hl-base, 0s) + 1.26s); }
+
+.dots {
+  background-image: radial-gradient(var(--c-dots) 1.5px, transparent 1.6px);
+  background-size: 22px 22px;
+}
+
+/* ───────────────────────────────────────────────────────────
+   MOTION (transform/opacity only → cheap)
+   ─────────────────────────────────────────────────────────── */
+@keyframes gradient-drift { to { background-position: 100% 0; } }
+@keyframes sheen { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+@keyframes loading-bar { 0% { transform: translateX(-100%); } 100% { transform: translateX(300%); } }
+@keyframes letter-wave {
+  0%, 16%, 100% { color: var(--wave-from); translate: 0 0; }
+  7% { color: var(--wave-to); translate: 0 -0.05em; }
+}
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-9px); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-marquee { animation: marquee 45s linear infinite; }
+.marquee-track:hover .animate-marquee { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float, .animate-marquee, .gradient-text, .shimmer, .hl-letter, [class*="animate-[loading-bar"] { animation: none !important; }
+  .shimmer { background-position: 0 0; }
+  }
+
+
+/* ───────────────────────────────────────────────────────────
+   COMPONENT STYLES THAT USED TO BE INLINE
+   ─────────────────────────────────────────────────────────── */
+/* Marquee loop speeds (one full loop) */
+.marquee-fast { animation-duration: 38s; }
+.marquee-normal { animation-duration: 45s; }
+.marquee-slow { animation-duration: 50s; }
+
+
+/* ───────────────────────────────────────────────────────────
+   SOCIAL TOOLTIP ICONS — adapted from Uiverse.io by david-mohseni
+   Round icons; on hover/focus the icon takes its brand colour and a tooltip slides up.
+   ─────────────────────────────────────────────────────────── */
+.social-tip { display: flex; flex-wrap: wrap; gap: 15px; list-style: none; margin: 0; padding: 0; }
+.social-tip__item {
+  --tip-ease: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--brand, #012d3b); /* icon wears its own brand colour; the circle fills with it on hover */
+  box-shadow: 0 10px 10px rgb(0 0 0 / 0.1);
+  transition: background-color 0.3s var(--tip-ease), color 0.3s var(--tip-ease), transform 0.3s var(--tip-ease);
+}
+.social-tip__icon { width: 1.3em; height: 1.3em; font-size: 1.1rem; fill: currentColor; }
+.social-tip__tooltip {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  translate: -50% 0;
+  padding: 5px 10px;
+  border-radius: 5px;
+  background: var(--brand, #012d3b);
+  color: #ffffff;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 10px rgb(0 0 0 / 0.1);
+  transition: top 0.3s var(--tip-ease), opacity 0.3s var(--tip-ease);
+}
+.social-tip__tooltip::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -3px;
+  width: 8px;
+  height: 8px;
+  background: inherit;
+  translate: -50% 0;
+  rotate: 45deg;
+}
+.social-tip__item:hover,
+.social-tip__item:focus-visible {
+  background: var(--brand, #012d3b);
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.social-tip__item:hover .social-tip__tooltip,
+.social-tip__item:focus-visible .social-tip__tooltip { top: -46px; opacity: 1; }
+.social-tip__item[data-brand="linkedin"] { --brand: #0072b1; }
+.social-tip__item[data-brand="instagram"] { --brand: #d62976; }
+.social-tip__item[data-brand="twitter"] { --brand: #00acee; }
+.social-tip__item[data-brand="youtube"] { --brand: #e62117; }
+.social-tip__item[data-brand="whatsapp"] { --brand: #128c7e; }
+.social-tip__item[data-brand="email"] { --brand: #ea4335; } /* Gmail red */
+@media (prefers-reduced-motion: reduce) {
+  .social-tip__item, .social-tip__tooltip { transition: none; }
+}
+
+/* ───────────────────────────────────────────────────────────
+   SCROLL TECHNIQUES
+   ─────────────────────────────────────────────────────────── */
+/* 1) Curtain reveal: the first screen stays put while the next section slides up over it.
+      Only where there is room for it (wide + tall + motion OK); elsewhere it scrolls away normally. */
+.curtain-hero { position: relative; }
+@media (min-width: 1280px) and (min-height: 700px) and (prefers-reduced-motion: no-preference) {
+  .curtain-hero { position: sticky; top: 0; }
+}
+
+/* 2) Pinned horizontal reel (see components/animations/HorizontalReel.tsx).
+      Default = responsive grid; the pinned layout kicks in on large, tall, motion-OK screens. */
+.hs-sticky { padding-top: 3.5rem; }
+.hs-viewport { margin-top: 2.5rem; }
+.hs-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+@media (min-width: 640px) { .hs-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1280px) { .hs-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.hs-hint { display: none; }
+@media (min-width: 1024px) and (min-height: 780px) and (prefers-reduced-motion: no-preference) {
+  .hs-track { height: 230vh; }
+  .hs-sticky {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    padding-top: 5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    overflow: clip;
+  }
+  .hs-viewport { margin-top: 2rem; }
+  .hs-row { display: flex; width: max-content; gap: 1.5rem; }
+  .hs-item { width: min(26rem, 30vw); flex: none; }
+  .hs-hint { display: block; position: absolute; right: 2.5rem; bottom: 2rem; }
+}
+
+/* ───────────────────────────────────────────────────────────
+   FOOTER PANEL: smooth cyan → teal gradient, a soft white glow in the corner, and the weave pattern only as a
+   faded texture behind the big wordmark (kept away from the small text so it stays clean).
+   Pattern adapted from Uiverse.io:
+   From Uiverse.io by mobinkakei - https://uiverse.io/mobinkakei/grumpy-baboon-32
+   MIT License, Copyright (c) mobinkakei (Mobeen)
+   ─────────────────────────────────────────────────────────── */
+.footer-gradient {
+  background:
+    radial-gradient(90% 70% at 0% 0%, rgb(255 255 255 / 0.7) 0%, rgb(255 255 255 / 0) 60%),
+    linear-gradient(135deg, #3ef7e9 0%, #2fe6e0 45%, #1fb6d6 100%);
+}
+.footer-gradient::before {
+  --s: 30px;
+  --c1: rgb(1 45 59 / 0.14);
+  --c: #0000 71%, var(--c1) 0 79%, #0000 0;
+  --_s: calc(var(--s) / 2) / calc(2 * var(--s)) calc(2 * var(--s));
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 48%;
+  pointer-events: none;
+  background:
+    linear-gradient(45deg, var(--c)) calc(var(--s) / -2) var(--_s),
+    linear-gradient(135deg, var(--c)) calc(var(--s) / 2) var(--_s),
+    radial-gradient(var(--c1) 35%, #0000 37%) 0 0 / var(--s) var(--s);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 100%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 100%);
 }
