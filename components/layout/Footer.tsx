@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile";
-import { contactEmail, socialLinks } from "@/data/social-links";
+import { contactEmail, contactPhone, contactPhoneHref, socialLinks } from "@/data/social-links";
 import { navItems } from "@/lib/site";
 import { ArrowUp } from "lucide-react";
 import { Reveal } from "../animations/Reveal";
@@ -57,6 +57,9 @@ export function Footer({ items }: { items: { id: string; label: string }[] }) {
                 <li><a href="#contact" className={link}>Request a session</a></li>
                 {contactEmail && (
                   <li><a href={`mailto:${contactEmail}`} className={link}>Email us</a></li>
+                )}
+                {contactPhone && (
+                  <li><a href={contactPhoneHref} aria-label={`Call ${contactPhone}`} className={link}>{contactPhone}</a></li>
                 )}
               </ul>
             </div>

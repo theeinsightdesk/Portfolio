@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile";
-import { contactEmail, socialLinks } from "@/data/social-links";
+import { contactEmail, contactPhone, socialLinks } from "@/data/social-links";
 import { getSessions } from "@/lib/content";
 import { navItems, siteUrl } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
@@ -32,6 +32,7 @@ export function GET() {
     ...profile.bio.flatMap((p) => [p, ""]),
     "## Contact",
     ...(contactEmail ? [`- Email: ${contactEmail}`] : []),
+    ...(contactPhone ? [`- Phone: ${contactPhone}`] : []),
     ...links.map((l) => `- ${l.label}: ${l.href}`),
     "",
   ];

@@ -34,8 +34,9 @@ Remote images need their host in `images.remotePatterns` in `next.config.ts`.
 | Variable | Purpose |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Production domain (canonical URL, sitemap, OG, JSON-LD). **Set before deploying.** |
+| `NEXT_PUBLIC_CONTACT_PHONE` | Public phone number, shown as a tap-to-call link in Contact and the footer (defaults to the brand number). |
 | `NEXT_PUBLIC_CONTACT_EMAIL` | Contact email. If empty, the email link and form are hidden. |
-| `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_YOUTUBE_URL`, `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_TWITTER_URL`, `NEXT_PUBLIC_WHATSAPP_URL` | Social links shown as tooltip icons in Contact and the footer (hidden when empty). WhatsApp: `https://wa.me/<number>` |
+| `NEXT_PUBLIC_LINKEDIN_URL`, `NEXT_PUBLIC_YOUTUBE_URL`, `NEXT_PUBLIC_INSTAGRAM_URL`, `NEXT_PUBLIC_WHATSAPP_URL` | Social links shown as tooltip icons in Contact and the footer (hidden when empty). WhatsApp defaults to a chat with the contact phone number (`https://wa.me/<digits>`) |
 | `NEXT_PUBLIC_FORM_ENDPOINT` | Optional form backend (e.g. a Formspree URL). Without it, the form opens a pre-filled email draft and says so — it never claims a message was sent. |
 | `NEXT_PUBLIC_HIDE_PLACEHOLDERS` | `true` hides sample entries |
 

@@ -1,4 +1,5 @@
-import { contactEmail } from "@/data/social-links";
+import { contactEmail, contactPhone, contactPhoneHref } from "@/data/social-links";
+import { Phone } from "lucide-react";
 import { Reveal } from "../animations/Reveal";
 import { Container } from "../layout/Container";
 import { ContactForm } from "../ui/ContactForm";
@@ -42,6 +43,16 @@ export function Contact() {
                     className="inline-flex min-h-11 items-center break-all font-display text-lg font-extrabold tracking-tight underline decoration-white decoration-4 underline-offset-[6px] hover:decoration-brand-navy sm:text-xl"
                   >
                     {contactEmail}
+                  </a>
+                )}
+                {contactPhone && (
+                  <a
+                    href={contactPhoneHref}
+                    aria-label={`Call ${contactPhone}`}
+                    className="group flex min-h-11 w-fit items-center gap-3 font-display text-lg font-extrabold tracking-tight underline decoration-white decoration-4 underline-offset-[6px] hover:decoration-brand-navy sm:text-xl"
+                  >
+                    <Phone aria-hidden className="size-5 transition-transform group-hover:-rotate-12" />
+                    {contactPhone}
                   </a>
                 )}
                 <div className="pt-12">

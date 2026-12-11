@@ -3,16 +3,21 @@ import type { Testimonial } from "@/types";
 /**
  * ✏️  Add a testimonial by adding an object to this array — use real words from real people, with their permission.
  * Optionally add `avatar: { src: "/images/people/name.jpg", alt: "Name" }`; otherwise an initials badge is shown.
- * Entries marked `placeholder: true` are SAMPLE text (not real feedback). Replace them and delete the flag,
- * or set NEXT_PUBLIC_HIDE_PLACEHOLDERS=true. With no entries, the whole section (and its nav link) disappears.
+ * Entries marked `placeholder: true` show a "Sample" badge (and are hidden when NEXT_PUBLIC_HIDE_PLACEHOLDERS=true).
+ * With no entries, the whole section (and its nav link) disappears.
  */
-const sample = (n: number): Testimonial => ({
-  id: `sample-${n}`,
-  quote: "Replace this with a real testimonial — a sentence or two about what the session or conversation meant to them.",
-  name: "Name",
-  role: "Role or designation",
-  organization: "Organization",
-  placeholder: true,
-});
-
-export const testimonials: Testimonial[] = [1, 2, 3, 4, 5, 6].map(sample);
+export const testimonials: Testimonial[] = [
+  {
+    id: "venkat-scholar-it-solutions",
+    quote:
+      "The Claude training classes were exceptional. The trainer explained every concept clearly, shared practical examples, and ensured everyone understood the material thoroughly. Thanks to their guidance, I gained the confidence to use Claude effectively in real-world projects. Highly recommended!",
+    name: "Venkat",
+    organization: "Scholar IT Solutions",
+  },
+  {
+    id: "data-science-student",
+    quote:
+      "I found this LLM training extremely valuable. Difficult concepts were explained clearly, and I now have a solid understanding of how LLMs work and how to use them in my studies and projects.",
+    role: "Bachelor's student in Data Science",
+  },
+];

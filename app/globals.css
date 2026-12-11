@@ -378,7 +378,6 @@ body {
 .social-tip__item:focus-visible .social-tip__tooltip { top: -46px; opacity: 1; }
 .social-tip__item[data-brand="linkedin"] { --brand: #0072b1; }
 .social-tip__item[data-brand="instagram"] { --brand: #d62976; }
-.social-tip__item[data-brand="twitter"] { --brand: #00acee; }
 .social-tip__item[data-brand="youtube"] { --brand: #e62117; }
 .social-tip__item[data-brand="whatsapp"] { --brand: #128c7e; }
 .social-tip__item[data-brand="email"] { --brand: #ea4335; } /* Gmail red */

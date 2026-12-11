@@ -6,7 +6,7 @@ export interface ImageAsset {
   height?: number;
 }
 
-export type SocialId = "linkedin" | "youtube" | "instagram" | "twitter" | "whatsapp" | "email";
+export type SocialId = "linkedin" | "youtube" | "instagram" | "whatsapp" | "email";
 
 export interface SocialLink {
   id: SocialId;
@@ -51,9 +51,10 @@ export interface Testimonial {
   id: string;
   /** What they said — use their real words, with permission. */
   quote: string;
-  name: string;
+  /** Person's name. Optional — when omitted, the role leads the card (e.g. "Bachelor's student in Data Science"). */
+  name?: string;
   /** Role / designation, e.g. "Student" or "Programme Lead". */
-  role: string;
+  role?: string;
   organization?: string;
   /** Optional photo (with their permission). Omit to show an initials badge. */
   avatar?: ImageAsset;

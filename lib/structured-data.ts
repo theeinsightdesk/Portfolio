@@ -1,5 +1,5 @@
 import { profile } from "@/data/profile";
-import { contactEmail, socialLinks } from "@/data/social-links";
+import { contactEmail, contactPhone, socialLinks } from "@/data/social-links";
 import { siteUrl } from "./site";
 
 const org = `${siteUrl}/#organization`;
@@ -25,8 +25,19 @@ export function buildStructuredData() {
         slogan: profile.positioning,
         knowsAbout: profile.topics,
         ...(sameAs.length ? { sameAs } : {}),
-        ...(contactEmail
-          ? { email: contactEmail, contactPoint: { "@type": "ContactPoint", contactType: "enquiries", email: contactEmail } }
+        ...(contactEmail ? { email: contactEmail } : {}),
+        ...(contactPhone ? { telephone: contactPhone.replace(/\s/g, "") } : {}),
+        ...(contactEmail || contactPhone
+          ? {
+              contactPoint: {
+                "@type": "ContactPoint",
+                contactType: "enquiries",
+                ...(contactEmail ? { email: contactEmail } : {}),
+                ...(contactPhone ? { telephone: contactPhone.replace(/\s/g, "") } : {}),
+                areaServed: "IN",
+                availableLanguage: ["en"],
+              },
+            }
           : {}),
       },
       {
