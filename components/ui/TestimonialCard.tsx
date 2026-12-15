@@ -1,5 +1,5 @@
 import type { Testimonial } from "@/types";
-import { GraduationCap } from "lucide-react";
+import { Briefcase, GraduationCap } from "lucide-react";
 import Image from "next/image";
 
 const initials = (name: string) =>
@@ -22,7 +22,7 @@ export function TestimonialCard({ t }: { t: Testimonial }) {
           <Image src={t.avatar.src} alt={t.avatar.alt} width={64} height={64} className="size-16 shrink-0 rounded-full border-2 border-brand-navy object-cover" />
         ) : (
           <span aria-hidden className="flex size-16 shrink-0 items-center justify-center rounded-full border-2 border-brand-navy bg-accent font-display text-xl font-extrabold text-on-accent transition-transform duration-300 group-hover:rotate-[-8deg] group-hover:scale-105">
-            {t.name ? initials(t.name) : <GraduationCap className="size-7" strokeWidth={2.25} />}
+            {t.name ? initials(t.name) : t.badge === "professional" ? <Briefcase className="size-7" strokeWidth={2.25} /> : <GraduationCap className="size-7" strokeWidth={2.25} />}
           </span>
         )}
         <figcaption className="min-w-0">

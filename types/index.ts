@@ -58,6 +58,8 @@ export interface Testimonial {
   organization?: string;
   /** Optional photo (with their permission). Omit to show an initials badge. */
   avatar?: ImageAsset;
+  /** Icon for the badge when there is no name or photo. Defaults to "student". */
+  badge?: "student" | "professional";
   /** Marks sample content. Hidden when NEXT_PUBLIC_HIDE_PLACEHOLDERS=true. */
   placeholder?: boolean;
 }

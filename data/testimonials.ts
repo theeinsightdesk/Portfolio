@@ -20,4 +20,11 @@ export const testimonials: Testimonial[] = [
       "I found this LLM training extremely valuable. Difficult concepts were explained clearly, and I now have a solid understanding of how LLMs work and how to use them in my studies and projects.",
     role: "Bachelor's student in Data Science",
   },
+  {
+    id: "devops-ml-engineer",
+    quote:
+      "I really enjoyed your sessions on LLMs and ML. You explained the concepts in a very simple and understandable way, with good examples that made learning easier. I liked the way you connected the topics with real-time applications. Thanks for sharing your knowledge and taking the time to explain everything so patiently. I learned a lot from your sessions!",
+    role: "DevOps Engineer, Machine Learning",
+    badge: "professional",
+  },
 ];
